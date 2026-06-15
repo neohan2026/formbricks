@@ -18,6 +18,21 @@ import {
   getWorkspace,
 } from "@/lib/utils/services";
 
+/**
+ * Throws an error if the action result contains a serverError.
+ * Use this in frontend components to prevent success toasts from being
+ * shown when a server-side error actually occurred (status 200 + serverError).
+ */
+export const throwIfServerError = (result: {
+  serverError?: string;
+  validationErrors?: unknown;
+  data?: unknown;
+}): void => {
+  if (result?.serverError) {
+    throw new Error(result.serverError);
+  }
+};
+
 export const getFormattedErrorMessage = (result: {
   serverError?: string;
   validationErrors?: unknown;
